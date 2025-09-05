@@ -337,7 +337,7 @@ public class StartMenuPatch
                             keyRect.anchorMin = new Vector2(0, 1);
                             keyRect.anchorMax = new Vector2(0, 1);
                             keyRect.pivot = Vector2.one;
-                            keyRect.sizeDelta = new Vector2(200, 36);
+                            keyRect.sizeDelta = new Vector2(250, 36);
 
                             GameObject buttonSubObj = new GameObject("Button", typeof(RectTransform), typeof(Image));
                             buttonSubObj.transform.SetParent(keyObj.transform, false);
@@ -350,20 +350,23 @@ public class StartMenuPatch
                             buttonRect.offsetMin = new Vector2(-144f, 6f);
                             buttonRect.anchorMax = new Vector2(0.5f, 1f);
                             buttonRect.anchorMin = new Vector2(0.5f, 0f);
-                            buttonRect.anchoredPosition = new Vector2(-30f, -2f);
+                            buttonRect.pivot = new Vector2(0.5f, 0.5f);
+                            buttonRect.anchoredPosition = new Vector2(-84f, 0f);
                             var buttonImage = buttonSubObj.GetComponent<Image>();
 
-                            GameObject nameTextObj = new GameObject("Name Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-                            nameTextObj.transform.SetParent(keyObj.transform, false);
-                            nameTextObj.transform.localScale = Vector3.one;
-                            nameTextObj.transform.localPosition = new Vector3(-310f, -20f, 0f);
-                            nameTextObj.transform.localRotation = Quaternion.identity;
-                            var nameText = nameTextObj.GetComponent<TextMeshProUGUI>();
-                            nameText.text = key;
-                            nameText.color = new Color(0.9434f, 0.9434f, 0.9434f, 1f);
-                            nameText.fontSizeMin = 18f;
-                            nameText.fontSizeMax = 72f;
-                            nameText.fontSize = 22f;
+                            GameObject valueTextSubObj = new GameObject("Value", typeof(RectTransform), typeof(TextMeshProUGUI));
+                            valueTextSubObj.transform.SetParent(keyObj.transform, false);
+                            valueTextSubObj.transform.localScale = Vector3.one;
+                            valueTextSubObj.transform.localPosition = new Vector3(-60f, -20f, 0f);
+                            valueTextSubObj.transform.localRotation = Quaternion.identity;
+                            var valueText = valueTextSubObj.GetComponent<TextMeshProUGUI>();
+                            valueText.text = key;
+                            valueText.color = new Color(0.9434f, 0.9434f, 0.9434f, 1f);
+                            valueText.fontSizeMin = 18f;
+                            valueText.fontSizeMax = 72f;
+                            valueText.fontSize = 22f;
+                            valueText.autoSizeTextContainer = true;
+                            valueText.enableWordWrapping = false;
 
                             GameObject iconSubObj = new GameObject("Icon", typeof(RectTransform), typeof(Image));
                             iconSubObj.transform.SetParent(buttonSubObj.transform, false);
@@ -383,14 +386,14 @@ public class StartMenuPatch
                             toggleOption.icon = iconImage;
                             toggleOption.minValue = 0f;
                             toggleOption.maxValue = 1f;
-                            toggleOption.nameText = nameText;
+                            toggleOption.nameText = valueText; // idk but it doesnt format nicely without
                             toggleOption.defaultValue = configEntry.Value == "true" ? 1.0f : 0.0f;
                             toggleOption.remapDisplayedValue = false;
                             toggleOption.roundDigits = 0;
                             toggleOption.remappedDisplayBounds = Vector2.one;
                             toggleOption.roundValueTextToInt = false;
                             toggleOption.roundValueToN = 0.5f;
-                            toggleOption.valueText = nameText;
+                            toggleOption.valueText = valueText;
                             toggleOption.applyValue = new UnityEvent<float>();
                             toggleOption.applyValue.AddListener((f) =>
                             {
@@ -422,8 +425,9 @@ public class StartMenuPatch
                             buttonImage.color = new Color(1f, 0f, 0.0549f, 1f);
                             var rectOutline = keyObj.AddComponent<RectOutline>();
                             rectOutline.color = new Color(0.9434f, 0.9434f, 0.9434f, 1f);
+                            rectOutline.thickness = 3.0f;
 
-                            keyObj.transform.localPosition = new Vector3(155f, 36f, 0f);
+                            keyObj.transform.localPosition = new Vector3(200f, 68f, 0f);
                         }
 
                         var entryLayoutElem = entryObj.AddComponent<LayoutElement>();
